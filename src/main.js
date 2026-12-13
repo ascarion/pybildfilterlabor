@@ -356,7 +356,21 @@ function ereignisseVerbinden() {
 }
 
 // --- Start -----------------------------------------------------------------
-const editor = editorErstellen($('editor'), vorlage, codeGeaendert);
+const editor = editorErstellen($('editor'), vorlage, codeGeaendert, document.documentElement.dataset.thema === 'dunkel');
+
+// --- Farbschema hell/dunkel umschalten -----------------------------------
+function themaAnzeigen() {
+  const dunkel = document.documentElement.dataset.thema === 'dunkel';
+  $('thema').textContent = dunkel ? '☀ Hell' : '☾ Dunkel';
+  editor.themaSetzen(dunkel);
+}
+$('thema').addEventListener('click', () => {
+  const neu = document.documentElement.dataset.thema === 'dunkel' ? 'hell' : 'dunkel';
+  document.documentElement.dataset.thema = neu;
+  localStorage.setItem('bildlabor.thema', neu);
+  themaAnzeigen();
+});
+themaAnzeigen();
 const sitzung = sitzungEinrichten(editor, konsole);
 ereignisseVerbinden();
 zustand.quelle = beispielbild();

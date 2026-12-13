@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bildfilter-Labor</title>
+  <script>
+    // Farbschema vor dem ersten Zeichnen setzen, damit nichts aufblitzt (Standard: dunkel)
+    document.documentElement.dataset.thema = localStorage.getItem('bildlabor.thema') || 'dunkel';
+  </script>
 </head>
 <body>
   <div class="labor">
@@ -72,6 +76,8 @@
         <span>· Codewort: <strong id="codewort" class="codewort">–</strong></span>
         <span id="speicherstatus" class="speicherstatus" role="status"></span>
         <span class="hinweis">Notiere dir dein Codewort – damit bekommst du deinen Code an jedem Rechner zurück.</span>
+        <span class="abstand"></span>
+        <button id="thema" type="button" title="Zwischen hellem und dunklem Farbschema wechseln"></button>
       </div>
       <div class="leiste">
         <button id="versionen" type="button">Versionen ▾</button>

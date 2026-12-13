@@ -145,3 +145,41 @@ canvas {
 
 /* Vorführmodus (aus dem Lehrkraft-Bereich) */
 body.vorfuehrung .bereich-sitzung { background: #fff3b0; border-color: #8a4b00; }
+
+/* --- Dunkles Farbschema (angelehnt an VS Code „Dark+“) --- */
+[data-thema="dunkel"] {
+  --rand: #555;
+  --hell: #2d2d30;
+  --akzent: #3794ff;
+  --gefahr: #f48771;
+  --text: #e6e6e6;
+  color-scheme: dark;
+}
+[data-thema="dunkel"] body { background: #181818; }
+[data-thema="dunkel"] section { background: #1e1e1e; }
+[data-thema="dunkel"] .hinweis,
+[data-thema="dunkel"] .versionsliste .notiz { color: #b0b0b0; }
+[data-thema="dunkel"] button,
+[data-thema="dunkel"] .knopf,
+[data-thema="dunkel"] select { border-color: #6a6a6a; }
+[data-thema="dunkel"] button:hover:not(:disabled),
+[data-thema="dunkel"] .knopf:hover { background: #3e3e42; }
+[data-thema="dunkel"] button.filter { background: #0e639c; border-color: #0e639c; }
+[data-thema="dunkel"] button.filter:hover:not(:disabled) { background: #1177bb; }
+[data-thema="dunkel"] button.gefahr { background: transparent; }
+[data-thema="dunkel"] .bereich-bild.ziehen { background: #1b2a3d; }
+[data-thema="dunkel"] canvas { background: repeating-conic-gradient(#444 0 25%, #2a2a2a 0 50%) 0 0 / 16px 16px; }
+[data-thema="dunkel"] .konsole { background: #0f0f0f; border: 1px solid #333; }
+[data-thema="dunkel"] .syntaxhinweis { color: #e2c08d; }
+[data-thema="dunkel"] .codewort,
+[data-thema="dunkel"] .codewort-gross { background: #4d4416; color: #ffe27a; }
+[data-thema="dunkel"] .speicherstatus[data-art="gespeichert"] { color: #73c991; }
+[data-thema="dunkel"] .speicherstatus[data-art="ungespeichert"] { color: #e2c08d; }
+[data-thema="dunkel"] .dialog { background: #252526; border-color: #6a6a6a; }
+[data-thema="dunkel"] .dialog button.haupt { background: #0e639c; border-color: #0e639c; }
+[data-thema="dunkel"] .dialog button.gefahr { background: #a1260d; border-color: #a1260d; }
+[data-thema="dunkel"] .feld input { background: #3c3c3c; color: var(--text); border-color: #6a6a6a; }
+[data-thema="dunkel"] .versionsliste .version { background: #1e1e1e; border-bottom-color: #333; }
+[data-thema="dunkel"] .versionsliste .version.gewaehlt { background: #04395e; }
+[data-thema="dunkel"] .vorschau { background: #1a1a1a; }
+[data-thema="dunkel"] body.vorfuehrung .bereich-sitzung { background: #4d4416; border-color: #e2c08d; }
