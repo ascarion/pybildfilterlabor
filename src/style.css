@@ -1,0 +1,147 @@
+/* Hoher Kontrast, große Schrift – gut lesbar am Beamer */
+:root {
+  --rand: #888;
+  --hell: #f2f2f2;
+  --akzent: #0047b3;
+  --gefahr: #b00020;
+  --text: #111;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; background: #fff; }
+
+.labor {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  grid-template-columns: 1fr;
+}
+
+/* Ab 1280 px Editor und Bilder nebeneinander */
+@media (min-width: 1280px) {
+  .labor {
+    height: 100vh;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 200px auto;
+  }
+  .bereich-konsole, .bereich-sitzung { grid-column: 1 / -1; }
+}
+
+section {
+  border: 2px solid var(--rand);
+  border-radius: 6px;
+  min-height: 0;
+}
+
+.bereich-editor { min-height: 60vh; overflow: hidden; }
+@media (min-width: 1280px) { .bereich-editor { min-height: 0; } }
+#editor { height: 100%; }
+
+.bereich-bild { padding: 10px; overflow: auto; }
+.bereich-bild.ziehen { outline: 4px dashed var(--akzent); outline-offset: -8px; background: #eef4ff; }
+
+.leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.abstand { flex: 1; }
+.beschriftung { font-weight: 600; }
+.hinweis { color: #444; font-size: 0.9rem; }
+
+button, .knopf, select {
+  font: inherit;
+  padding: 6px 12px;
+  border: 2px solid #333;
+  border-radius: 5px;
+  background: var(--hell);
+  color: var(--text);
+  cursor: pointer;
+}
+button:hover:not(:disabled), .knopf:hover { background: #dde6f5; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:focus-visible, .knopf:focus-within, select:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+.knopf:has(input:disabled) { opacity: 0.45; pointer-events: none; }
+
+button.filter { background: var(--akzent); color: #fff; border-color: var(--akzent); font-weight: 600; }
+button.filter:hover:not(:disabled) { background: #00317d; }
+button.gefahr { border-color: var(--gefahr); color: var(--gefahr); background: #fff; }
+
+.filterknoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.bilder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+figure { margin: 0; }
+figcaption { font-weight: 600; margin-bottom: 4px; }
+canvas {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rand);
+  image-rendering: pixelated; /* einzelne Pixel bleiben beim Vergrößern scharf */
+  background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+}
+
+.bereich-konsole { display: flex; flex-direction: column; padding: 6px 10px; }
+.konsole {
+  flex: 1;
+  min-height: 140px;
+  margin: 0;
+  overflow: auto;
+  font-family: ui-monospace, "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 15px;
+  background: #111;
+  color: #eee;
+  padding: 8px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+}
+.k-fehler { color: #ff8a80; }
+.k-info { color: #8fd3ff; }
+.k-hinweis { color: #ffe27a; display: block; margin-bottom: 0.5em; }
+.syntaxhinweis { color: #8a4b00; font-weight: 600; min-height: 1.2em; margin: 2px 0; }
+
+.laufstatus { font-weight: 600; }
+.laufstatus.warnung { color: var(--gefahr); }
+
+/* --- Speichern / Sitzung --- */
+.bereich-sitzung { padding: 4px 10px; }
+.codewort { font-family: ui-monospace, "DejaVu Sans Mono", Consolas, monospace; font-size: 1.15rem; letter-spacing: 0.03em; background: #fff3b0; padding: 1px 6px; border-radius: 4px; }
+.speicherstatus { font-weight: 600; }
+.speicherstatus[data-art="gespeichert"] { color: #1b6e2a; }
+.speicherstatus[data-art="ungespeichert"] { color: #8a4b00; }
+.speicherstatus[data-art="offline"], .speicherstatus[data-art="fehler"] { color: var(--gefahr); }
+
+/* --- Dialoge --- */
+.dialog { border: 3px solid #333; border-radius: 8px; padding: 18px 22px; max-width: min(560px, 94vw); color: var(--text); }
+.dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.dialog h2 { margin: 0 0 12px; font-size: 1.35rem; }
+.dialog h3 { margin: 18px 0 6px; font-size: 1.05rem; }
+.dialog-inhalt p { margin: 6px 0; }
+.dialog-fehler { color: var(--gefahr); font-weight: 600; min-height: 1.2em; margin: 8px 0 0; }
+.dialog-knoepfe { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.dialog button.haupt { background: var(--akzent); color: #fff; border-color: var(--akzent); font-weight: 600; }
+.dialog button.gefahr { background: var(--gefahr); color: #fff; border-color: var(--gefahr); }
+.feld { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; font-weight: 600; }
+.feld input { font: inherit; font-weight: 400; padding: 7px 10px; border: 2px solid #333; border-radius: 5px; }
+.feld input:focus-visible { outline: 3px solid var(--akzent); outline-offset: 1px; }
+.codewort-gross { font-family: ui-monospace, "DejaVu Sans Mono", Consolas, monospace; font-size: 2rem; font-weight: 700; text-align: center; background: #fff3b0; padding: 12px; border-radius: 6px; letter-spacing: 0.05em; }
+
+.versionen-dialog { max-width: min(1100px, 96vw); width: 96vw; }
+.versionen-rahmen { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 12px; height: 60vh; }
+.versionsliste { list-style: none; margin: 0; padding: 0; overflow: auto; border: 1px solid var(--rand); }
+.versionsliste .version { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #ccc; border-radius: 0; background: #fff; }
+.versionsliste .version.gewaehlt { background: #dde6f5; box-shadow: inset 4px 0 0 var(--akzent); }
+.versionsliste .notiz { display: block; font-style: italic; color: #444; }
+.vorschau { margin: 0; overflow: auto; background: #f7f7f7; border: 1px solid var(--rand); padding: 8px; font-size: 15px; font-family: ui-monospace, "DejaVu Sans Mono", Consolas, monospace; }
+
+/* Vorführmodus (aus dem Lehrkraft-Bereich) */
+body.vorfuehrung .bereich-sitzung { background: #fff3b0; border-color: #8a4b00; }

@@ -1,0 +1,57 @@
+# Bildfilter-Labor – Apache-Konfiguration (benötigt AllowOverride All bzw. FileInfo, Limit, Indexes, AuthConfig)
+
+# Keine Verzeichnislisten
+Options -Indexes
+
+# --- MIME-Typen --------------------------------------------------------------------
+# Pyodide braucht application/wasm, sonst ist das Laden langsam oder schlägt fehl
+AddType application/wasm .wasm
+AddType text/javascript .js .mjs
+AddType application/json .json
+AddCharset utf-8 .js .mjs .css .html .json .py
+
+# --- Zugriffsschutz ----------------------------------------------------------------
+# Konfiguration, Datenbank und Hilfsdateien nie ausliefern
+<FilesMatch "^(config\.php|config\.example\.php|.*\.sqlite.*|\.ht.*)$">
+    Require all denied
+</FilesMatch>
+# Ordner data/ (falls er doch im Webroot liegt) zusätzlich sperren
+RedirectMatch 403 "(^|/)data/"
+# Gemeinsame PHP-Dateien sind nicht zum direkten Aufruf gedacht
+<FilesMatch "^(db|gemeinsam)\.php$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    # --- Sicherheit und Isolation ------------------------------------------------------
+    # COOP/COEP ermöglichen SharedArrayBuffer: „Abbrechen“ ohne Neustart von Python.
+    # Unproblematisch, weil alles vom eigenen Server kommt.
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header always set Cross-Origin-Embedder-Policy "require-corp"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "same-origin"
+
+    # --- Caching -----------------------------------------------------------------------
+    # Pyodide (ca. 10 MB) liegt unter pyodide/<version>/ und ändert sich nie: dauerhaft cachen
+    <If "%{REQUEST_URI} =~ m#/pyodide/[0-9][^/]*/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+    # Gebaute Dateien haben einen Hash im Namen (lehrer.js wird per ?v= versioniert)
+    <ElseIf "%{REQUEST_URI} =~ m#/assets/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </ElseIf>
+    # Startseite immer neu prüfen, damit Updates sofort ankommen
+    <ElseIf "%{REQUEST_URI} =~ m#/(index\.html)?$# && %{REQUEST_URI} !~ m#/(lehrer|api)/#">
+        Header set Cache-Control "no-cache"
+    </ElseIf>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/wasm
+</IfModule>
+
+# PHP-Einstellungen (nur bei mod_php wirksam; bei PHP-FPM ggf. .user.ini verwenden)
+<IfModule mod_php.c>
+    php_flag display_errors off
+    php_value post_max_size 2M
+</IfModule>

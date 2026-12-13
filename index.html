@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bildfilter-Labor</title>
+</head>
+<body>
+  <div class="labor">
+    <section class="bereich-editor" aria-label="Python-Code">
+      <div id="editor"></div>
+    </section>
+
+    <section class="bereich-bild" id="ablage" aria-label="Bilder und Filter">
+      <div class="leiste">
+        <label class="knopf">
+          Bild laden
+          <input type="file" id="datei" accept="image/*" hidden>
+        </label>
+        <label>
+          Max. Größe
+          <select id="maxgroesse">
+            <option value="200">200 px</option>
+            <option value="300">300 px</option>
+            <option value="400" selected>400 px</option>
+            <option value="600">600 px</option>
+            <option value="800">800 px</option>
+          </select>
+        </label>
+        <span class="hinweis">Größere Bilder = längere Laufzeit</span>
+      </div>
+
+      <div class="bilder">
+        <figure>
+          <figcaption>Original</figcaption>
+          <canvas id="original"></canvas>
+        </figure>
+        <figure>
+          <figcaption>Ergebnis</figcaption>
+          <canvas id="ergebnis"></canvas>
+        </figure>
+      </div>
+      <p class="hinweis ablage-hinweis">Tipp: Du kannst ein Bild auch hierher ziehen.</p>
+
+      <div class="leiste">
+        <span class="beschriftung">Filter:</span>
+        <div id="filterknoepfe" class="filterknoepfe"></div>
+      </div>
+      <p id="syntaxhinweis" class="hinweis syntaxhinweis" role="status"></p>
+
+      <div class="leiste">
+        <button id="zurueck" type="button">↶ Zurück</button>
+        <button id="zuruecksetzen" type="button">⟲ Original</button>
+        <button id="speichern" type="button">Als PNG speichern</button>
+      </div>
+    </section>
+
+    <section class="bereich-konsole" aria-label="Konsole">
+      <div class="leiste">
+        <strong>Konsole</strong>
+        <span id="laufstatus" class="laufstatus" role="status"></span>
+        <span class="abstand"></span>
+        <button id="abbrechen" type="button" class="gefahr" disabled>■ Abbrechen</button>
+        <button id="leeren" type="button">Leeren</button>
+      </div>
+      <pre id="konsole" class="konsole" aria-live="polite"></pre>
+    </section>
+
+    <section class="bereich-sitzung" aria-label="Speichern">
+      <div class="leiste">
+        <span>Kurs: <strong id="kurs">–</strong></span>
+        <span>· Codewort: <strong id="codewort" class="codewort">–</strong></span>
+        <span id="speicherstatus" class="speicherstatus" role="status"></span>
+        <span class="hinweis">Notiere dir dein Codewort – damit bekommst du deinen Code an jedem Rechner zurück.</span>
+      </div>
+      <div class="leiste">
+        <button id="versionen" type="button">Versionen ▾</button>
+        <button id="sichern" type="button">Version sichern</button>
+        <button id="abmelden" type="button">Anderes Codewort</button>
+        <button id="exportieren" type="button">Export .py</button>
+        <label class="knopf">
+          Import .py
+          <input type="file" id="importieren" accept=".py,text/x-python,text/plain" hidden>
+        </label>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

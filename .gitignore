@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+# Lokale Konfiguration und Daten nie einchecken
+public/config.php
+public/data/*
+!public/data/.htaccess
+/config.php
+/data/
