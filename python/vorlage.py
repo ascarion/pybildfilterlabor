@@ -1,16 +1,32 @@
 # Bildfilter-Labor
 # Jede Funktion mit dem Parameter `bild` wird zu einem Filter-Button.
-# Bild und Pixel sind schon vorhanden: bild.pixel(x, y), bild.alle_pixel(),
-# bild.breite, bild.hoehe, pixel.rot, pixel.gruen, pixel.blau, pixel.farbe
+# Ein Pixel p hat p.rot, p.gruen, p.blau (je 0 bis 255) und p.farbe = (r, g, b).
 
 
 def invertieren(bild):
-    """Kehrt alle Farben um: Hell wird dunkel, Rot wird Türkis."""
+    """Kehrt alle Farben um."""
     for p in bild.alle_pixel():
         p.rot = 255 - p.rot
         p.gruen = 255 - p.gruen
         p.blau = 255 - p.blau
 
+
+def aufhellen(bild):
+    """???"""
+    for p in bild.alle_pixel():
+        p.rot = p.rot + 60
+        p.gruen = p.gruen + 60
+        p.blau = p.blau + 60
+
+
+def graustufen(bild):
+    """???"""
+    for p in bild.alle_pixel():
+        grau = (p.rot + p.gruen + p.blau) // 3
+        p.farbe = (grau, grau, grau)
+
+
+# ---------- Zusatz für Schnelle ----------
 
 def weichzeichnen(bild):
     """3x3-Mittelwertfilter: Jeder Pixel wird zum Durchschnitt seiner Nachbarn."""
@@ -30,7 +46,7 @@ def weichzeichnen(bild):
             p.farbe = (summe_r // anzahl, summe_g // anzahl, summe_b // anzahl)
 
 
-# Dein eigener Filter – entferne die # am Zeilenanfang und probiere es aus:
+# Dein eigener Filter – entferne die # am Zeilenanfang:
 #
 # def mein_filter(bild):
 #     """Diese Beschreibung erscheint als Tooltip am Button."""

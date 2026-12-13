@@ -271,9 +271,10 @@ return [
 
 Der Startcode enthält, gut kommentiert und auf Deutsch:
 
-1. Eine kurze Kommentarzeile zur Bedienung („Jede Funktion mit dem Parameter `bild` wird zu einem Filter-Button.“).
+1. Kurze Kommentarzeilen zur Bedienung („Jede Funktion mit dem Parameter `bild` wird zu einem Filter-Button.“) und zu den Pixel-Eigenschaften.
 2. `invertieren(bild)` mit einer Schleife über `alle_pixel()`.
-3. `weichzeichnen(bild)`:
+3. `aufhellen(bild)` (+60 je Kanal, zeigt das Clamping) und `graustufen(bild)` (Mittelwert). Ihr Docstring ist `"""???"""`: Die Schüler*innen sollen selbst beschreiben, was der Filter tut.
+4. Unter der Überschrift `# ---------- Zusatz für Schnelle ----------` der `weichzeichnen(bild)`:
 
 ```python
 def weichzeichnen(bild):
@@ -294,9 +295,9 @@ def weichzeichnen(bild):
             p.farbe = (summe_r // anzahl, summe_g // anzahl, summe_b // anzahl)
 ```
 
-4. Eine auskommentierte Vorlage für einen eigenen Filter.
+5. Eine auskommentierte Vorlage für einen eigenen Filter.
 
-Keine weiteren Lösungen in die Vorlage aufnehmen.
+Keine weiteren Lösungen in die Vorlage aufnehmen (gewichtete Graustufen, Schwellwert, Spiegeln usw. bleiben Aufgaben).
 
 ## Tests
 
